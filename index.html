@@ -188,7 +188,9 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     timeout: 'Keine Antwort vom PC – ist das Programm am PC geöffnet und online?',
     timeout_foto: 'Foto hochgeladen, aber der PC hat noch nicht geantwortet. Es wird eingetragen, sobald das Programm am PC läuft (innerhalb von ca. 3 Stunden).',
     anhang: 'Der PC konnte das Foto nicht herunterladen.', bild: 'Das Foto konnte nicht gelesen werden.',
-    offline: 'Kein Internet am Handy.', senden: 'Senden fehlgeschlagen.', antwort: 'Antwort vom PC war fehlerhaft.',
+    offline: 'Kein Internet am Handy.', senden: 'Senden fehlgeschlagen.',
+    limit_tag: 'Tageslimit des kostenlosen Übertragungsdienstes erreicht (ca. 250 Nachrichten/Tag). Ab ca. 1 Uhr nachts geht es wieder.',
+    limit_kurz: 'Zu viele Anfragen kurz hintereinander – bitte 1–2 Minuten warten.', antwort: 'Antwort vom PC war fehlerhaft.',
     dialog: 'Am PC ist gerade ein Fenster offen – bitte dort schließen und nochmal versuchen.',
     weg: 'Diesen Auftrag gibt es am PC nicht mehr.', leer_tr: 'Die Traverse ist bereits leer.',
     regel: 'Diese Station darf diese Traverse nicht bedienen.', fehler: 'Fehler am PC.', op: 'Bitte das Programm am PC aktualisieren.'
@@ -214,6 +216,11 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     es.onerror = () => { if (es.readyState === 2) { setPill('err', 'Offline'); setTimeout(listen, retryMs); retryMs = Math.min(retryMs * 2, 60000); } else setPill('wait', 'Verbinde …'); };
   }
 
+  // ntfy.sh kostenlos: ca. 250 Nachrichten/Tag je Internetadresse + Bremse bei vielen Anfragen kurz hintereinander
+  async function httpErr(r) {
+    if (r.status === 429) { let t = ''; try { t = await r.text(); } catch (e) {} return /daily|quota|42908|message limit/i.test(t) ? 'limit_tag' : 'limit_kurz'; }
+    return 'senden';
+  }
   /* ---------- Anfragen an den PC ---------- */
   const pending = new Map();
   function request(op, a, ms = 20000, file) {
@@ -227,8 +234,8 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
         const r = file
           ? await fetch(cfg.s + '/' + cfg.t + '?filename=f.bin&message=' + encodeURIComponent(body), { method: 'PUT', body: file })
           : await fetch(cfg.s + '/' + cfg.t, { method: 'POST', body });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-      } catch (e) { clearTimeout(t); pending.delete(id); reject(new Error(navigator.onLine ? 'senden' : 'offline')); }
+        if (!r.ok) throw new Error(await httpErr(r));
+      } catch (e) { clearTimeout(t); pending.delete(id); reject(new Error(!navigator.onLine ? 'offline' : (/^limit_/.test(e && e.message) ? e.message : 'senden'))); }
     });
   }
   function gotRes(a) {
@@ -260,12 +267,12 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     try {
       const body = await enc({ t: 'scan', id: item.id, code: item.code, tr: item.tr, st: item.st, ts: item.at });
       const r = await fetch(cfg.s + '/' + cfg.t, { method: 'POST', body });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      if (!r.ok) throw new Error(await httpErr(r));
       item.sent = true; item.s = 'wait'; item.r = '';
       if (view.tr === item.tr) showLast('wait', `${item.code} gesendet – warte auf PC …`);
       setTimeout(() => { const it = log.find(x => x.id === item.id); if (it && it.s === 'wait' && view.tr === it.tr) showLast('wait', `${it.code}: PC hat noch nicht bestätigt (Programm geöffnet?). Wird eingetragen, sobald der PC online ist.`); }, 12000);
     } catch (e) {
-      item.s = 'no'; item.r = navigator.onLine ? 'Senden fehlgeschlagen' : 'Kein Internet';
+      item.s = 'no'; item.r = !navigator.onLine ? 'Kein Internet' : (ERR[e && e.message] && /^limit_/.test(e.message) ? ERR[e.message] : 'Senden fehlgeschlagen');
       if (view.tr === item.tr) showLast('no', `${item.code}: ${item.r} – unten „Nochmal“ tippen`);
       buzz([80, 60, 80]);
     }
@@ -279,8 +286,8 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     if (view.tr === it.tr) {
       showLast(it.s, a.ok ? `${it.code} eingetragen` : `${it.code}: ${it.r}`);
       if (Date.now() - it.at < 120000) buzz(a.ok ? 60 : [120, 80, 120]);
-      loadTr(it.tr, true);
-    } else if (!$('vHome').hidden) loadHome(true);
+      if (!applyList(it.tr, a.l) && a.ok) loadTr(it.tr, true);
+    } else { applyList(it.tr, a.l); if (!$('vHome').hidden) renderHome(); }
   }
   window.addEventListener('online', () => { if (cfg && conn !== 'on') listen(); log.filter(x => x.s === 'no' && !x.fromPc).forEach(post); });
 
@@ -302,10 +309,11 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     if (!quiet) $('hMsg').innerHTML = ov ? '' : '<div class="msg">Lade vom PC …</div>';
     try {
       const r = await call('overview', {});
+      lastLoad = Date.now();
       ov = { at: Date.now(), data: r.data }; ls.set(LS_OV, ov);
       $('hMsg').innerHTML = ''; renderHome();
     } catch (e) {
-      if (!quiet) $('hMsg').innerHTML = `<section class="msg err">${esc(errText(e))}<br><small>Scannen geht trotzdem – die Aufträge werden eingetragen, sobald der PC online ist.</small></section>`;
+      if (!quiet || /^limit_/.test(e && e.message)) $('hMsg').innerHTML = `<section class="msg err">${esc(errText(e))}${/^limit_/.test(e && e.message) ? '' : '<br><small>Scannen geht trotzdem – die Aufträge werden eingetragen, sobald der PC online ist.</small>'}</section>`;
     }
   }
   function renderPend() {
@@ -325,7 +333,7 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
   function goHome() {
     stopCam(); view.tr = null; view.list = null;
     $('vTr').hidden = true; $('vHome').hidden = false; $('hTitle').textContent = 'Traversen';
-    renderHome(); renderPend(); loadHome(true); scrollTo(0, 0);
+    renderHome(); renderPend(); if (!ov || Date.now() - ov.at > 60000) loadHome(true); scrollTo(0, 0);
     if (location.hash) history.replaceState(null, '', location.pathname);
   }
 
@@ -342,16 +350,29 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     scrollTo(0, 0);
     loadTr(tr);
   }
+  let lastLoad = 0;
+  function applyList(tr, list) {
+    if (!Array.isArray(list)) return false;
+    // Kachel der Übersicht gleich mit aktualisieren (ohne eigene Anfrage)
+    if (ov && Array.isArray(ov.data)) {
+      const x = ov.data.find(o => o.tr === tr);
+      if (x) { x.n = list.length; x.st = list.length && list[0].st ? String(list[0].st) : null; x.note = list.some(e => e.note && String(e.note).trim()); ls.set(LS_OV, ov); }
+    }
+    if (view.tr !== tr) return true;
+    view.list = list;
+    view.st = list.length && list[0].st ? +list[0].st : null;
+    renderList();
+    return true;
+  }
   async function loadTr(tr, quiet) {
     try {
       const r = await call('list', { tr });
-      if (view.tr !== tr) return;
-      view.list = r.data;
-      view.st = r.data.length && r.data[0].st ? +r.data[0].st : null;
-      renderList();
+      lastLoad = Date.now();
+      if (view.tr !== tr) { applyList(tr, r.data); return; }
+      applyList(tr, r.data);
     } catch (e) {
       if (view.tr !== tr) return;
-      if (!quiet) { view.list = null; $('dList').innerHTML = `<div class="msg err">${esc(errText(e))}<br><small>Scannen geht trotzdem – wird eingetragen, sobald der PC online ist.</small></div>`; $('dSub').textContent = ''; }
+      if (!quiet) { view.list = null; $('dList').innerHTML = `<div class="msg err">${esc(errText(e))}${/^limit_/.test(e && e.message) ? '' : '<br><small>Scannen geht trotzdem – wird eingetragen, sobald der PC online ist.</small>'}</div>`; $('dSub').textContent = ''; }
       else toast(errText(e), true);
     }
   }
@@ -417,9 +438,10 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     const box = $('sheetBox');
     box.querySelectorAll('button').forEach(x => x.disabled = true);
     if (btn) btn.textContent = 'Wird ausgeführt …';
-    try { await call(op, a, 25000); closeSheet(); toast('✓ ' + okText); buzz(60); }
+    let r = null;
+    try { r = await call(op, a, 25000); closeSheet(); toast('✓ ' + okText); buzz(60); }
     catch (e) { closeSheet(); toast(errText(e), true); buzz([120, 80, 120]); }
-    if (view.tr) loadTr(view.tr, true);
+    if (view.tr && !(r && applyList(a.tr, r.data))) loadTr(view.tr, true);
   }
   function abButtons(tr) {
     return `<div class="lbl">Abgehängt an Hub &amp; Senkstation</div><div class="grid g4">${stationsFor(tr).map(s => `<button type="button" data-st="${s}">${s}</button>`).join('')}</div>
@@ -504,7 +526,7 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
     $('phUp').addEventListener('click', async () => {
       const cap = $('phCap').value.trim();
       box.querySelectorAll('button').forEach(x => x.disabled = true);
-      let ok = 0, waiting = 0, failed = [];
+      let ok = 0, waiting = 0, failed = [], lastList = null;
       for (const x of files) {
         x.busy = true; x.st = 'wird verkleinert …'; prev();
         try {
@@ -512,7 +534,7 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
           x.st = 'wird gesendet …'; prev();
           const body = await encBytes(small);
           const r = await request('photo', { tr, id: it.id, code: it.code, cap, type: 'image/jpeg' }, 45000, body);
-          if (r && r.ok) { ok++; x.st = '✓ am PC'; } else { failed.push(ERR[r && r.reason] || 'Fehler'); x.st = '✗'; }
+          if (r && r.ok) { ok++; x.st = '✓ am PC'; if (r.data) lastList = r.data; } else { failed.push(ERR[r && r.reason] || 'Fehler'); x.st = '✗'; }
         } catch (e) {
           if (e && e.message === 'timeout_foto') { waiting++; x.st = '… wartet auf PC'; }
           else { failed.push(errText(e)); x.st = '✗'; }
@@ -524,7 +546,7 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
       if (failed.length) { toast(failed[0], true); buzz([120, 80, 120]); }
       else if (waiting) toast(ERR.timeout_foto, false);
       else { toast(`✓ ${ok} Foto${ok > 1 ? 's' : ''} hinzugefügt`); buzz(60); }
-      if (view.tr === tr) loadTr(tr, true);
+      if (!applyList(tr, lastList) && view.tr === tr && ok) loadTr(tr, true);
     });
   }
 
@@ -594,7 +616,12 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu
   $('torchBtn').addEventListener('click', async () => { if (!stream) return; torch = !torch; try { await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch }] }); $('torchBtn').textContent = torch ? 'Licht aus' : 'Licht'; } catch (e) { torch = false; } });
   $('stopBtn').addEventListener('click', stopCam);
   $('handBtn').addEventListener('click', handSheet);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); else if (cfg) { if (conn !== 'on') listen(); if (view.tr) loadTr(view.tr, true); else loadHome(true); } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopCam(); return; }
+    if (!cfg) return;
+    if (conn !== 'on') listen();
+    if (Date.now() - lastLoad > 120000) { if (view.tr) loadTr(view.tr, true); else loadHome(true); }   // nur selten automatisch (spart Nachrichten)
+  });
   $('unpairBtn').addEventListener('click', () => {
     const b = $('unpairBtn');
     if (b.dataset.sure) { try { localStorage.removeItem(LS); } catch (e) {} location.reload(); return; }
