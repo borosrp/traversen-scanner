@@ -13,100 +13,81 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
-header h1{font-size:19px;margin:0;font-weight:750;letter-spacing:.01em;flex:1}
+header h1{font-size:19px;margin:0;font-weight:750;flex:1}
 .pill{font-size:12.5px;font-weight:650;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.14);display:flex;align-items:center;gap:6px;white-space:nowrap}
 .pill::before{content:'';width:8px;height:8px;border-radius:50%;background:#9aa3af}
 .pill.on::before{background:#4ade80}.pill.wait::before{background:#fbbf24}.pill.err::before{background:#f87171}
 main{padding:12px 12px calc(env(safe-area-inset-bottom) + 24px);max-width:640px;margin:0 auto}
 section{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(13,22,38,.06)}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
-h2 b{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
-.grid{display:grid;gap:7px}
-.g7{grid-template-columns:repeat(7,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.grid button{height:48px;border-radius:12px;border:1.5px solid var(--line);background:#f7f9fc;color:var(--ink);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
-.grid button.sel{background:var(--sel);border-color:var(--sel);color:#fff;box-shadow:0 4px 12px rgba(29,91,214,.35)}
-.grid button:disabled{opacity:.28;cursor:not-allowed}
-.grid button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.hint{font-size:13.5px;color:var(--mut);margin:8px 2px 0}
-#scanSec{padding:0;overflow:hidden}
-.choice{display:flex;align-items:center;gap:10px;padding:14px;font-size:16px}
-.choice strong{font-size:22px}
-.choice .sep{color:var(--mut)}
-#scanBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;background:var(--red);color:#fff;font-size:20px;font-weight:750;height:64px;cursor:pointer}
-#scanBtn:disabled{background:#9aa3af}
-#cam{position:relative;background:#000;display:none}
-#cam.show{display:block}
-#cam video{width:100%;display:block;max-height:62vh;object-fit:cover}
-#cam .frame{position:absolute;inset:14% 18%;border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.28)}
-#cam .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-#cam .bar button{flex:1;height:46px;border-radius:12px;border:0;font-size:16px;font-weight:650;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
-#cam .bar button.hidden{display:none}
-#flash{position:absolute;inset:0;background:rgba(21,128,61,.55);opacity:0;pointer-events:none;transition:opacity .25s}
-#flash.go{opacity:1;transition:none}
-.manual{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}
-.manual input{flex:1;min-width:0;height:46px;font-size:17px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-.manual button{height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--blue2);color:#fff;font-size:16px;font-weight:650;cursor:pointer}
-#last{display:none;padding:14px;font-size:17px;font-weight:650;border-top:1px solid var(--line)}
-#last.show{display:block}#last.ok{background:#ecfdf3;color:var(--green)}#last.no{background:#fef2f2;color:var(--red)}#last.wait{background:#fffbeb;color:#92400e}
-#list{list-style:none;margin:0;padding:0}
-#list li{display:flex;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #eef1f6;font-size:15px}
-#list li:last-child{border-bottom:0}
-#list .ic{width:26px;text-align:center;font-weight:800}
-#list .c{flex:1;min-width:0}
-#list .c b{display:block;font-size:16px;overflow-wrap:anywhere}
-#list .c small{color:var(--mut)}
-#list .ok .ic{color:var(--green)}#list .no .ic{color:var(--red)}#list .wait .ic{color:#b45309}
-#list button{border:1.5px solid var(--line);background:#fff;border-radius:10px;height:36px;padding:0 10px;font-size:14px;cursor:pointer}
-#pair{text-align:center;padding:26px 18px}
-#pair h2{justify-content:center;font-size:20px;color:var(--ink);text-transform:none;letter-spacing:0}
-#pair p{color:var(--mut);margin:8px 0}
-#pair ol{text-align:left;max-width:420px;margin:14px auto;padding-left:22px;line-height:1.6}
-.tabs{display:flex;gap:6px;background:var(--blue);padding:0 12px 10px;position:sticky;top:var(--hh,52px);z-index:4}
-.tabs button{flex:1;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:16px;font-weight:650;cursor:pointer}
-.tabs button.on{background:#fff;color:var(--blue)}
-.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tile{position:relative;height:70px;border-radius:14px;border:1.5px solid var(--line);background:#f7f9fc;color:var(--mut);cursor:pointer;padding:6px 8px;text-align:left;font:inherit}
-.tile .num{font-size:24px;font-weight:800;line-height:1}
+h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:0 0 10px}
+.grid{display:grid;gap:8px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative;height:72px;border-radius:14px;border:1.5px solid var(--line);background:#f7f9fc;color:var(--mut);cursor:pointer;padding:6px 8px;text-align:left;font:inherit}
+.tile .num{font-size:25px;font-weight:800;line-height:1}
 .tile .meta{position:absolute;left:8px;bottom:6px;font-size:12.5px;font-weight:600}
 .tile .cnt{position:absolute;right:7px;top:7px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--blue);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 6px}
 .tile.full{background:var(--blue2);border-color:var(--blue2);color:#fff}
-.tile.note{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
-.tile:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.rowbtns{display:flex;gap:8px;align-items:center}
-.rowbtns .grow{flex:1}
-.ghost{height:40px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.tile.note{box-shadow:0 0 0 3px var(--red) inset}
+.tile:focus-visible,.grid button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.top .grow{flex:1;min-width:0}
+.ghost{height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
 .ghost.red{color:var(--red);border-color:#f3b4bc}
-.big{width:100%;height:52px;border-radius:14px;border:0;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
-.big.red{background:var(--red);color:#fff}.big.blue{background:var(--blue2);color:#fff}
-.dtitle{font-size:22px;font-weight:800;margin:0}
-.dsub{color:var(--mut);font-size:14px;margin:2px 0 0}
+.stamp{font-size:12.5px;color:var(--mut)}
+.msg{padding:12px;text-align:center;color:var(--mut)}
+.msg.err{color:var(--red)}
+.dtitle{font-size:26px;font-weight:800;margin:0;line-height:1.1}
+.dsub{color:var(--mut);font-size:14.5px;margin:3px 0 0}
+#scanBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:14px;background:var(--red);color:#fff;font-size:20px;font-weight:750;height:64px;cursor:pointer;margin-top:12px}
+#scanBtn[hidden],.big[hidden]{display:none}
+#cam{position:relative;background:#000;display:none;border-radius:14px;overflow:hidden;margin-top:12px}
+#cam.show{display:block}
+#cam video{width:100%;display:block;max-height:58vh;object-fit:cover}
+#cam .frame{position:absolute;inset:14% 16% 22%;border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.28)}
+#cam .hint{position:absolute;left:0;right:0;top:8px;text-align:center;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000}
+#cam .bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+#cam .bar button{flex:1;height:46px;border-radius:12px;border:0;font-size:15px;font-weight:650;background:rgba(255,255,255,.92);color:#111;cursor:pointer}
+#cam .bar button.hidden{display:none}
+#flash{position:absolute;inset:0;background:rgba(21,128,61,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#flash.go{opacity:1;transition:none}
+#last{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;font-size:16px;font-weight:650}
+#last.show{display:block}#last.ok{background:#ecfdf3;color:var(--green)}#last.no{background:#fef2f2;color:var(--red)}#last.wait{background:#fffbeb;color:#92400e}
 .card{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.card.pend{border-style:dashed;background:#fffbeb}
 .card .code{font-size:19px;font-weight:800;overflow-wrap:anywhere}
 .card .info{color:var(--mut);font-size:13.5px;margin-top:2px}
 .card .nt{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff4f4;border:1px solid #f3c2c8;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
 .card .acts{display:flex;gap:8px;margin-top:10px}
 .card .acts button{flex:1}
-.stamp{font-size:12.5px;color:var(--mut);margin-top:8px;text-align:right}
-.msg{padding:14px;text-align:center;color:var(--mut)}
-.msg.err{color:var(--red)}
+.big{width:100%;height:52px;border-radius:14px;border:0;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px}
+.big.red{background:var(--red);color:#fff}.big.blue{background:var(--blue2);color:#fff}.big.plain{background:#fff;color:var(--mut)}.big.soft{background:#eef2f8;color:var(--ink)}.big.outline{background:#fff;color:var(--red);border:1.5px solid #f3b4bc}
+#pendSec .row{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #eef1f6}
+#pendSec .row:last-child{border-bottom:0}
+#pendSec .row .c{flex:1;min-width:0}#pendSec .row b{display:block;overflow-wrap:anywhere}#pendSec .row small{color:var(--mut)}
+#pendSec .row button{height:36px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:0 10px;font-size:14px;cursor:pointer}
+#pair{text-align:center;padding:26px 18px}
+#pair h2{font-size:20px;color:var(--ink);text-transform:none;letter-spacing:0}
+#pair p{color:var(--mut);margin:8px 0}
+#pair ol{text-align:left;max-width:420px;margin:14px auto;padding-left:22px;line-height:1.6}
 #sheet{position:fixed;inset:0;z-index:20;background:rgba(9,14,24,.5);display:flex;align-items:flex-end;justify-content:center}
 #sheet[hidden]{display:none}
 #sheet .box{background:#fff;width:100%;max-width:640px;border-radius:20px 20px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 16px);max-height:92vh;overflow:auto}
 #sheet h3{margin:0 0 4px;font-size:20px}
 #sheet p{margin:4px 0 12px;color:var(--mut)}
-#sheet .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:12px 0 8px}
-#sheet textarea{width:100%;min-height:140px;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;resize:vertical}
-#sheet .grid button{height:54px}
+#sheet .lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:14px 0 8px}
+#sheet textarea,#sheet input{width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);background:#fff}
+#sheet textarea{min-height:140px;resize:vertical}
+#sheet input{height:52px}
+#sheet .grid button{height:58px;border-radius:12px;border:1.5px solid var(--line);background:#f7f9fc;color:var(--ink);font-size:22px;font-weight:800;cursor:pointer}
 #sheet .warn{background:#fef2f2;color:#991b1b;border-radius:12px;padding:10px 12px;font-size:15px}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:11px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;z-index:30;max-width:92vw;text-align:center;pointer-events:none}
-#toast.show{opacity:1;transform:translateX(-50%)}#toast.bad{background:#991b1b}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:11px 16px;border-radius:12px;font-size:15px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:30;max-width:92vw;text-align:center;pointer-events:none}
+#toast.show{opacity:1;visibility:visible;transform:translateX(-50%)}#toast.bad{background:#991b1b}
 .foot{text-align:center;font-size:12.5px;color:var(--mut);margin-top:6px}
 .foot button{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:12.5px;cursor:pointer;padding:6px}
 </style>
 </head>
 <body>
-<header id="hdr"><h1>Traversen-Scanner</h1><span class="pill" id="pill">…</span></header>
-<nav class="tabs" id="tabs" hidden><button type="button" id="tabScan" class="on">Scannen</button><button type="button" id="tabTr">Traversen</button></nav>
+<header><h1 id="hTitle">Traversen</h1><span class="pill" id="pill">…</span></header>
 <main>
 <section id="pair" hidden>
 <h2>Noch nicht gekoppelt</h2>
@@ -119,63 +100,50 @@ h2 b{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
 </section>
 
 <div id="app" hidden>
-<div id="vScan">
-<section>
-<h2>Traverse <b id="trLbl">–</b></h2>
-<div class="grid g7" id="trGrid"></div>
-</section>
-<section>
-<h2>Station <b id="stLbl">–</b></h2>
-<div class="grid g4" id="stGrid"></div>
-<p class="hint">Station 1–4 → Traverse 17–28 · Station 5–8 → Traverse 1–16</p>
-</section>
-<section id="scanSec">
-<div class="choice"><span>Traverse</span><strong id="cTr">–</strong><span class="sep">·</span><span>Station</span><strong id="cSt">–</strong></div>
-<button id="scanBtn" type="button" disabled>
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>
-<span>QR-Code scannen</span></button>
-<div id="cam"><video id="vid" playsinline muted></video><div class="frame"></div><div id="flash"></div>
-<div class="bar"><button id="torchBtn" type="button" class="hidden">Licht</button><button id="stopBtn" type="button">Fertig</button></div></div>
-<div id="last" role="status" aria-live="polite"></div>
-<form class="manual" id="manForm" autocomplete="off"><input id="manIn" placeholder="Auftrag von Hand eingeben" inputmode="text" autocapitalize="characters" enterkeyhint="send"><button type="submit">Senden</button></form>
-</section>
-<section>
-<h2>Zuletzt gesendet</h2>
-<ul id="list"></ul>
-<p class="hint" id="emptyHint">Noch nichts gesendet. ✓ heißt: am PC eingetragen.</p>
-</section>
-</div>
-<div id="vTr" hidden>
-<section id="ovSec">
-<div class="rowbtns"><h2 class="grow" style="margin:0">Alle Traversen</h2><button type="button" class="ghost" id="ovReload">Aktualisieren</button></div>
-<div id="ovBody" style="margin-top:12px"></div>
-</section>
-<section id="dtSec" hidden>
-<div class="rowbtns"><button type="button" class="ghost" id="dtBack">‹ Zurück</button><span class="grow"></span><button type="button" class="ghost" id="dtReload">Aktualisieren</button></div>
-<div style="margin-top:12px"><p class="dtitle" id="dtTitle"></p><p class="dsub" id="dtSub"></p></div>
-<div id="dtBody"></div>
-<button type="button" class="big blue" id="dtScan">Für diese Traverse scannen</button>
-<button type="button" class="big red" id="dtClear">Traverse leeren …</button>
-</section>
-</div>
+<!-- Startseite: alle Traversen -->
+<div id="vHome">
+<div class="top"><span class="stamp grow" id="hStamp"></span><button type="button" class="ghost" id="hReload">Aktualisieren</button></div>
+<div id="hMsg"></div>
+<section><h2>Traversen 1–16 · Hub &amp; Senkstation 5–8</h2><div class="grid g4" id="g1"></div></section>
+<section><h2>Traversen 17–28 · Hub &amp; Senkstation 1–4</h2><div class="grid g4" id="g2"></div></section>
+<section id="pendSec" hidden><h2>Noch nicht am PC eingetragen</h2><div id="pendList"></div></section>
 <div class="foot"><button id="unpairBtn" type="button">Kopplung entfernen</button></div>
 </div>
+
+<!-- Eine Traverse -->
+<div id="vTr" hidden>
+<section>
+<div class="top"><button type="button" class="ghost" id="dBack">‹ Traversen</button><span class="grow"></span><button type="button" class="ghost" id="dReload">Aktualisieren</button></div>
+<p class="dtitle" id="dTitle"></p><p class="dsub" id="dSub"></p>
+<button id="scanBtn" type="button">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg>
+<span>Scannen</span></button>
+<div id="cam"><video id="vid" playsinline muted></video><div class="frame"></div><div class="hint" id="camHint"></div><div id="flash"></div>
+<div class="bar"><button id="torchBtn" type="button" class="hidden">Licht</button><button id="handBtn" type="button">Von Hand</button><button id="stopBtn" type="button">Abbrechen</button></div></div>
+<div id="last" role="status" aria-live="polite"></div>
+<div id="dList"></div>
+<button type="button" class="big red" id="dClear" hidden>Traverse leeren …</button>
+</section>
+</div>
+</div>
+</main>
 <div id="sheet" hidden><div class="box" id="sheetBox" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
-</main>
 
 <script>
 {
-  const LS = 'tds_cfg_v1', LS_LOG = 'tds_log_v1', LS_SEL = 'tds_sel_v1';
+  const LS = 'tds_cfg_v1', LS_LOG = 'tds_log_v1', LS_OV = 'tds_ov_v1';
   const $ = id => document.getElementById(id);
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  const REASON = { doppelt: 'existiert in dieser Traverse bereits', regel: 'Station darf diese Traverse nicht bedienen', traverse: 'ungültige Traverse', station: 'ungültige Station', leer: 'leer', fehler: 'Fehler am PC' };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const allowed = (st, tr) => (st >= 1 && st <= 4) ? (tr >= 17 && tr <= 28) : (st >= 5 && st <= 8) ? (tr >= 1 && tr <= 16) : false;
+  const stationsFor = tr => tr <= 16 ? [5, 6, 7, 8] : [1, 2, 3, 4];
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
-  /* ---------- Krypto ---------- */
+  /* ---------- Krypto (AES-GCM, Schlüssel nur im Kopplungs-QR) ---------- */
   const b64u = buf => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
   const ub64u = str => { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; const s = atob(str), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
   let key = null;
@@ -191,82 +159,34 @@ h2 b{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
     const raw = ub64u(str.slice(4));
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, await getKey(), raw.slice(12))));
   };
+  const uid = () => Date.now().toString(36) + '-' + b64u(crypto.getRandomValues(new Uint8Array(6)));
 
   /* ---------- Kopplung aus dem QR-Link übernehmen ---------- */
   let cfg = ls.get(LS, null);
-  const m = location.hash.match(/td=([A-Za-z0-9_-]+)/);
-  if (m) {
+  const pm = location.hash.match(/td=([A-Za-z0-9_-]+)/);
+  if (pm) {
     try {
-      const p = JSON.parse(new TextDecoder().decode(ub64u(m[1])));
+      const p = JSON.parse(new TextDecoder().decode(ub64u(pm[1])));
       if (p && p.t && p.k) { cfg = { s: String(p.s || 'https://ntfy.sh').replace(/\/+$/, ''), t: p.t, k: p.k }; ls.set(LS, cfg); }
     } catch (e) {}
-    history.replaceState(null, '', location.pathname + location.search);   // Schlüssel nicht in der Adresszeile lassen
+    history.replaceState(null, '', location.pathname + location.search);
   }
 
-  /* ---------- Auswahl ---------- */
-  let sel = ls.get(LS_SEL, { tr: null, st: null });
-  let log = ls.get(LS_LOG, []);
-  const trGrid = $('trGrid'), stGrid = $('stGrid');
-  trGrid.innerHTML = Array.from({ length: 28 }, (_, i) => `<button type="button" data-v="${i + 1}">${i + 1}</button>`).join('');
-  stGrid.innerHTML = Array.from({ length: 8 }, (_, i) => `<button type="button" data-v="${i + 1}">${i + 1}</button>`).join('');
-  trGrid.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sel.tr = +b.dataset.v; if (sel.st && !allowed(sel.st, sel.tr)) sel.st = null; ls.set(LS_SEL, sel); renderSel(); });
-  stGrid.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; sel.st = +b.dataset.v; ls.set(LS_SEL, sel); renderSel(); });
-  function renderSel() {
-    trGrid.querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.v === sel.tr));
-    stGrid.querySelectorAll('button').forEach(b => { const v = +b.dataset.v; b.disabled = !!sel.tr && !allowed(v, sel.tr); b.classList.toggle('sel', v === sel.st); });
-    $('trLbl').textContent = $('cTr').textContent = sel.tr || '–';
-    $('stLbl').textContent = $('cSt').textContent = sel.st || '–';
-    const ready = !!(sel.tr && sel.st && allowed(sel.st, sel.tr));
-    $('scanBtn').disabled = !ready;
-    $('scanBtn').querySelector('span').textContent = ready ? 'QR-Code scannen' : 'Erst Traverse und Station wählen';
-    if (!ready) stopCam();
-  }
+  /* ---------- Meldungen ---------- */
+  let toastT = 0;
+  function toast(text, bad) { const t = $('toast'); t.textContent = text; t.className = 'show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => { t.className = ''; }, bad ? 5000 : 2600); }
+  function showLast(kind, text) { const el = $('last'); if (!kind) { el.className = ''; el.textContent = ''; return; } el.className = 'show ' + kind; el.textContent = (kind === 'ok' ? '✓ ' : kind === 'no' ? '✗ ' : '') + text; }
+  const REASON = { doppelt: 'existiert in dieser Traverse bereits', regel: 'Station darf diese Traverse nicht bedienen', traverse: 'ungültige Traverse', station: 'ungültige Station', leer: 'leer', fehler: 'Fehler am PC' };
+  const ERR = {
+    timeout: 'Keine Antwort vom PC – ist das Programm am PC geöffnet und online?',
+    offline: 'Kein Internet am Handy.', senden: 'Senden fehlgeschlagen.', antwort: 'Antwort vom PC war fehlerhaft.',
+    dialog: 'Am PC ist gerade ein Fenster offen – bitte dort schließen und nochmal versuchen.',
+    weg: 'Diesen Auftrag gibt es am PC nicht mehr.', leer_tr: 'Die Traverse ist bereits leer.',
+    regel: 'Diese Station darf diese Traverse nicht bedienen.', fehler: 'Fehler am PC.', op: 'Bitte das Programm am PC aktualisieren.'
+  };
+  const errText = e => ERR[(e && (e.reason || e.message)) || ''] || ('Fehler: ' + ((e && (e.reason || e.message)) || '?'));
 
-  /* ---------- Senden ---------- */
-  const uid = () => Date.now().toString(36) + '-' + b64u(crypto.getRandomValues(new Uint8Array(6)));
-  async function send(code) {
-    code = String(code || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
-    if (!code) return;
-    if (!(sel.tr && sel.st && allowed(sel.st, sel.tr))) { showLast('no', 'Erst Traverse und Station wählen'); return; }
-    const item = { id: uid(), code, tr: sel.tr, st: sel.st, at: Date.now(), s: 'wait', r: '' };
-    log.unshift(item); log = log.slice(0, 40); ls.set(LS_LOG, log); renderList();
-    showLast('wait', `${code} → wird gesendet …`);
-    await post(item);
-  }
-  async function post(item) {
-    try {
-      const body = await enc({ t: 'scan', id: item.id, code: item.code, tr: item.tr, st: item.st, ts: item.at });
-      const r = await fetch(cfg.s + '/' + cfg.t, { method: 'POST', body });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      item.sent = true; item.s = 'wait'; item.r = '';
-      showLast('wait', `${item.code} gesendet – warte auf PC …`);
-      clearTimeout(item._t);
-      setTimeout(() => { const it = log.find(x => x.id === item.id); if (it && it.s === 'wait') { if (lastId === it.id) showLast('wait', `${it.code} gesendet – PC hat noch nicht bestätigt (Programm geöffnet?). Wird eingetragen, sobald der PC online ist.`); } }, 12000);
-    } catch (e) {
-      item.s = 'no'; item.r = navigator.onLine ? 'Senden fehlgeschlagen' : 'Kein Internet';
-      showLast('no', `${item.code}: ${item.r} – unten „Nochmal“ tippen`);
-      buzz([80, 60, 80]);
-    }
-    ls.set(LS_LOG, log); renderList();
-  }
-  let lastId = null;
-  function showLast(kind, text) { const el = $('last'); el.className = 'show ' + kind; el.textContent = (kind === 'ok' ? '✓ ' : kind === 'no' ? '✗ ' : '') + text; lastId = log[0] && log[0].id; }
-
-  function renderList() {
-    const ul = $('list');
-    $('emptyHint').hidden = log.length > 0;
-    ul.innerHTML = log.map(it => {
-      const ic = it.s === 'ok' ? '✓' : it.s === 'no' ? '✗' : '…';
-      const t = new Date(it.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-      const why = it.s === 'no' ? ' · ' + esc(it.r) : it.s === 'wait' ? (it.sent ? ' · wartet auf PC' : ' · wird gesendet') : ' · eingetragen';
-      const again = it.s === 'no' && !it.fromPc ? `<button type="button" data-id="${esc(it.id)}">Nochmal</button>` : '';
-      return `<li class="${it.s}"><span class="ic">${ic}</span><span class="c"><b>${esc(it.code)}</b><small>T ${it.tr} · St ${it.st} · ${t}${why}</small></span>${again}</li>`;
-    }).join('');
-  }
-  $('list').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (!b) return; const it = log.find(x => x.id === b.dataset.id); if (it) { it.s = 'wait'; renderList(); post(it); } });
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  /* ---------- Bestätigungen vom PC ---------- */
+  /* ---------- Verbindung: Bestätigungen und Antworten vom PC ---------- */
   let es = null, retryMs = 2000, conn = 'wait';
   function setPill(k, t) { conn = k; const p = $('pill'); p.className = 'pill ' + k; p.textContent = t; }
   function listen() {
@@ -278,104 +198,14 @@ h2 b{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
       let d; try { d = JSON.parse(ev.data); } catch (e) { return; }
       if (!d || (d.event && d.event !== 'message')) return;
       let a; try { a = await dec(d.message); } catch (e) { return; }
-      if (a && a.t === 'res') { gotRes(a); return; }
-      if (!a || a.t !== 'ack') return;
-      const it = log.find(x => x.id === a.id);
-      if (!it || it.s === (a.ok ? 'ok' : 'no')) return;
-      it.s = a.ok ? 'ok' : 'no'; it.r = a.ok ? '' : (REASON[a.reason] || a.reason || 'abgelehnt'); it.fromPc = !a.ok;
-      ls.set(LS_LOG, log); renderList();
-      if (a.ok && view.tr === it.tr && !$('vTr').hidden) openTr(it.tr, true);
-      if (lastId === it.id || Date.now() - it.at < 60000) {
-        showLast(it.s, a.ok ? `${it.code} → Traverse ${it.tr} / Station ${it.st} eingetragen` : `${it.code}: ${it.r}`);
-        buzz(a.ok ? 60 : [120, 80, 120]);
-      }
+      if (!a) return;
+      if (a.t === 'res') gotRes(a);
+      else if (a.t === 'ack') gotAck(a);
     };
     es.onerror = () => { if (es.readyState === 2) { setPill('err', 'Offline'); setTimeout(listen, retryMs); retryMs = Math.min(retryMs * 2, 60000); } else setPill('wait', 'Verbinde …'); };
   }
-  window.addEventListener('online', () => { if (cfg && conn !== 'on') listen(); log.filter(x => x.s === 'no' && !x.fromPc).forEach(post); });
 
-  /* ---------- Kamera + QR-Erkennung ---------- */
-  const vid = $('vid');
-  let stream = null, detector = null, raf = 0, lastCode = '', lastAt = 0, wake = null, canvas = null, ctx = null, busyDet = false;
-  async function getDetector() {
-    if ('BarcodeDetector' in window) {
-      try {
-        const sup = await BarcodeDetector.getSupportedFormats();
-        const f = ['qr_code', 'data_matrix', 'code_128', 'code_39', 'ean_13'].filter(x => sup.includes(x));
-        if (f.includes('qr_code')) { const d = new BarcodeDetector({ formats: f }); return async src => { const r = await d.detect(src); return r[0] && r[0].rawValue; }; }
-      } catch (e) {}
-    }
-    // Ersatz für Browser ohne eingebaute Erkennung (z. B. iPhone): jsQR nachladen
-    if (!window.jsQR) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-    canvas = document.createElement('canvas'); ctx = canvas.getContext('2d', { willReadFrequently: true });
-    return async src => {
-      const w = src.videoWidth, h = src.videoHeight; if (!w || !h) return null;
-      const sc = Math.min(1, 720 / Math.max(w, h)); canvas.width = Math.round(w * sc); canvas.height = Math.round(h * sc);
-      ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
-      const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const r = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
-      return r && r.data;
-    };
-  }
-  async function startCam() {
-    if (stream) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showLast('no', 'Kamera wird von diesem Browser nicht unterstützt – bitte Chrome verwenden.'); return; }
-    try {
-      detector = detector || await getDetector();
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
-    } catch (e) {
-      stream = null;
-      showLast('no', e && e.name === 'NotAllowedError' ? 'Kamera-Zugriff verweigert. In Chrome: Schloss-Symbol → Berechtigungen → Kamera erlauben.' : 'Kamera konnte nicht gestartet werden.');
-      return;
-    }
-    vid.srcObject = stream; await vid.play().catch(() => {});
-    $('cam').classList.add('show'); $('scanBtn').hidden = true;
-    const tr = stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
-    $('torchBtn').classList.toggle('hidden', !caps.torch);
-    try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
-    $('cam').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    loop();
-  }
-  function stopCam() {
-    cancelAnimationFrame(raf); raf = 0;
-    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-    vid.srcObject = null; $('cam').classList.remove('show'); $('scanBtn').hidden = false; torch = false; $('torchBtn').textContent = 'Licht';
-    try { wake && wake.release(); } catch (e) {} wake = null;
-  }
-  let lastTick = 0;
-  function loop(t) {
-    raf = requestAnimationFrame(loop);
-    if (!stream || busyDet || (t && t - lastTick < 140) || vid.readyState < 2) return;
-    lastTick = t || 0; busyDet = true;
-    detector(vid).then(code => {
-      busyDet = false;
-      if (!code) return;
-      const now = Date.now();
-      if (code === lastCode && now - lastAt < 4000) return;   // gleichen Code nicht doppelt senden
-      lastCode = code; lastAt = now;
-      hit(); send(code);
-    }).catch(() => { busyDet = false; });
-  }
-  function hit() {
-    const f = $('flash'); f.classList.add('go'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('go')));
-    buzz(40); beep();
-  }
-  let actx = null;
-  function beep() { try { actx = actx || new AudioContext(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 1350; g.gain.value = .08; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + .09); } catch (e) {} }
-  function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
-  let torch = false;
-  $('torchBtn').addEventListener('click', async () => { if (!stream) return; torch = !torch; try { await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch }] }); $('torchBtn').textContent = torch ? 'Licht aus' : 'Licht'; } catch (e) { torch = false; } });
-  $('scanBtn').addEventListener('click', startCam);
-  $('stopBtn').addEventListener('click', stopCam);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); else if (cfg && conn !== 'on') listen(); });
-  $('manForm').addEventListener('submit', e => { e.preventDefault(); const v = $('manIn').value; $('manIn').value = ''; send(v); });
-  $('unpairBtn').addEventListener('click', () => {
-    const b = $('unpairBtn');
-    if (b.dataset.sure) { try { localStorage.removeItem(LS); } catch (e) {} location.reload(); return; }
-    b.dataset.sure = '1'; b.textContent = 'Wirklich entfernen? Nochmal tippen'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Kopplung entfernen'; }, 4000);
-  });
-
-  /* ---------- Anfragen an den PC (Antwort kommt in Teilen über das Bestätigungs-Thema) ---------- */
+  /* ---------- Anfragen an den PC ---------- */
   const pending = new Map();
   function request(op, a, ms = 20000) {
     return new Promise(async (resolve, reject) => {
@@ -396,127 +226,199 @@ h2 b{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
     clearTimeout(p.t); pending.delete(a.id);
     try { p.resolve(JSON.parse(p.parts.join(''))); } catch (e) { p.reject(new Error('antwort')); }
   }
-  const ERR = {
-    timeout: 'Keine Antwort vom PC – ist das Programm am PC geöffnet und online?',
-    offline: 'Kein Internet am Handy.', senden: 'Senden fehlgeschlagen.', antwort: 'Antwort vom PC war fehlerhaft.',
-    dialog: 'Am PC ist gerade ein Fenster offen – bitte dort schließen und nochmal versuchen.',
-    weg: 'Diesen Auftrag gibt es am PC nicht mehr (Liste wird aktualisiert).', leer_tr: 'Die Traverse ist bereits leer.',
-    regel: 'Diese Station darf diese Traverse nicht bedienen.', fehler: 'Fehler am PC.', op: 'Der PC kennt diese Funktion nicht – bitte das Programm am PC aktualisieren.'
-  };
-  const errText = e => ERR[(e && (e.reason || e.message)) || ''] || ('Fehler: ' + ((e && (e.reason || e.message)) || '?'));
   async function call(op, a, ms) {
     const r = await request(op, a, ms);
     if (!r || !r.ok) { const e = new Error((r && r.reason) || 'fehler'); e.reason = (r && r.reason) || 'fehler'; throw e; }
     return r;
   }
 
-  let toastT = 0;
-  function toast(text, bad) { const t = $('toast'); t.textContent = text; t.className = 'show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = bad ? 'bad' : '', bad ? 5000 : 2600); }
-
-  /* ---------- Ansicht wechseln ---------- */
-  const view = { tab: 'scan', tr: null, list: [] };
-  function setTab(t) {
-    view.tab = t;
-    $('tabScan').classList.toggle('on', t === 'scan'); $('tabTr').classList.toggle('on', t === 'tr');
-    $('vScan').hidden = t !== 'scan'; $('vTr').hidden = t !== 'tr';
-    if (t !== 'scan') stopCam();
-    if (t === 'tr') { if (view.tr) openTr(view.tr); else loadOverview(); }
-    scrollTo(0, 0);
+  /* ---------- Scans senden (warten notfalls, bis der PC online ist) ---------- */
+  let log = ls.get(LS_LOG, []);
+  const saveLog = () => { log = log.slice(0, 40); ls.set(LS_LOG, log); };
+  async function sendScan(code, tr, st) {
+    code = String(code || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+    if (!code) return;
+    const item = { id: uid(), code, tr, st, at: Date.now(), s: 'wait', r: '' };
+    log.unshift(item); saveLog();
+    showLast('wait', `${code} wird gesendet …`);
+    renderPend(); if (view.tr === tr) renderList();
+    await post(item);
   }
-  $('tabScan').addEventListener('click', () => setTab('scan'));
-  $('tabTr').addEventListener('click', () => setTab('tr'));
+  async function post(item) {
+    try {
+      const body = await enc({ t: 'scan', id: item.id, code: item.code, tr: item.tr, st: item.st, ts: item.at });
+      const r = await fetch(cfg.s + '/' + cfg.t, { method: 'POST', body });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      item.sent = true; item.s = 'wait'; item.r = '';
+      if (view.tr === item.tr) showLast('wait', `${item.code} gesendet – warte auf PC …`);
+      setTimeout(() => { const it = log.find(x => x.id === item.id); if (it && it.s === 'wait' && view.tr === it.tr) showLast('wait', `${it.code}: PC hat noch nicht bestätigt (Programm geöffnet?). Wird eingetragen, sobald der PC online ist.`); }, 12000);
+    } catch (e) {
+      item.s = 'no'; item.r = navigator.onLine ? 'Senden fehlgeschlagen' : 'Kein Internet';
+      if (view.tr === item.tr) showLast('no', `${item.code}: ${item.r} – unten „Nochmal“ tippen`);
+      buzz([80, 60, 80]);
+    }
+    saveLog(); renderPend(); if (view.tr === item.tr) renderList();
+  }
+  function gotAck(a) {
+    const it = log.find(x => x.id === a.id);
+    if (!it || it.s === (a.ok ? 'ok' : 'no')) return;
+    it.s = a.ok ? 'ok' : 'no'; it.r = a.ok ? '' : (REASON[a.reason] || a.reason || 'abgelehnt'); it.fromPc = !a.ok;
+    saveLog(); renderPend();
+    if (view.tr === it.tr) {
+      showLast(it.s, a.ok ? `${it.code} eingetragen` : `${it.code}: ${it.r}`);
+      if (Date.now() - it.at < 120000) buzz(a.ok ? 60 : [120, 80, 120]);
+      loadTr(it.tr, true);
+    } else if (!$('vHome').hidden) loadHome(true);
+  }
+  window.addEventListener('online', () => { if (cfg && conn !== 'on') listen(); log.filter(x => x.s === 'no' && !x.fromPc).forEach(post); });
 
-  /* ---------- Übersicht ---------- */
-  async function loadOverview() {
-    $('ovSec').hidden = false; $('dtSec').hidden = true; view.tr = null;
-    const body = $('ovBody');
-    if (!body.dataset.loaded) body.innerHTML = '<div class="msg">Lade vom PC …</div>';
+  /* ---------- Startseite: alle Traversen ---------- */
+  const view = { tr: null, list: null, st: null };
+  let ov = ls.get(LS_OV, null);
+  function renderHome() {
+    const by = {}; (ov && ov.data || []).forEach(x => { by[x.tr] = x; });
+    const tile = tr => {
+      const x = by[tr] || { tr, n: 0, st: null, note: false };
+      const cls = 'tile' + (x.n ? ' full' : '') + (x.note ? ' note' : '');
+      return `<button type="button" class="${cls}" data-tr="${tr}"><span class="num">${tr}</span>${x.n ? `<span class="cnt">${x.n}</span>` : ''}<span class="meta">${x.st ? 'St ' + esc(x.st) : (ov ? (x.n ? '' : 'leer') : '')}</span></button>`;
+    };
+    $('g1').innerHTML = Array.from({ length: 16 }, (_, i) => tile(i + 1)).join('');
+    $('g2').innerHTML = Array.from({ length: 12 }, (_, i) => tile(i + 17)).join('');
+    $('hStamp').textContent = ov ? 'Stand ' + new Date(ov.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+  }
+  async function loadHome(quiet) {
+    if (!quiet) $('hMsg').innerHTML = ov ? '' : '<div class="msg">Lade vom PC …</div>';
     try {
       const r = await call('overview', {});
-      body.dataset.loaded = '1';
-      body.innerHTML = '<div class="tgrid">' + r.data.map(x => {
-        const cls = 'tile' + (x.n ? ' full' : '') + (x.note ? ' note' : '');
-        return `<button type="button" class="${cls}" data-tr="${x.tr}"><span class="num">${x.tr}</span>${x.n ? `<span class="cnt">${x.n}</span>` : ''}<span class="meta">${x.st ? 'St ' + esc(x.st) : (x.n ? '' : 'leer')}</span></button>`;
-      }).join('') + '</div><div class="stamp">Stand ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '</div>';
+      ov = { at: Date.now(), data: r.data }; ls.set(LS_OV, ov);
+      $('hMsg').innerHTML = ''; renderHome();
     } catch (e) {
-      if (!body.dataset.loaded) body.innerHTML = `<div class="msg err">${esc(errText(e))}</div>`; else toast(errText(e), true);
+      if (!quiet) $('hMsg').innerHTML = `<section class="msg err">${esc(errText(e))}<br><small>Scannen geht trotzdem – die Aufträge werden eingetragen, sobald der PC online ist.</small></section>`;
     }
   }
-  $('ovBody').addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (b) openTr(+b.dataset.tr); });
-  $('ovReload').addEventListener('click', loadOverview);
+  function renderPend() {
+    const p = log.filter(x => x.s !== 'ok');
+    $('pendSec').hidden = !p.length;
+    $('pendList').innerHTML = p.map(it => `<div class="row"><span class="c"><b>${it.s === 'no' ? '✗ ' : '… '}${esc(it.code)}</b><small>Traverse ${it.tr} · Station ${it.st} · ${it.s === 'no' ? esc(it.r) : (it.sent ? 'wartet auf PC' : 'wird gesendet')}</small></span>${it.s === 'no' && !it.fromPc ? `<button type="button" data-re="${esc(it.id)}">Nochmal</button>` : ''}<button type="button" data-rm="${esc(it.id)}">✕</button></div>`).join('');
+  }
+  $('pendList').addEventListener('click', e => {
+    const re = e.target.closest('[data-re]'), rm = e.target.closest('[data-rm]');
+    if (re) { const it = log.find(x => x.id === re.dataset.re); if (it) { it.s = 'wait'; renderPend(); post(it); } }
+    if (rm) { log = log.filter(x => x.id !== rm.dataset.rm); saveLog(); renderPend(); }
+  });
+  $('g1').addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (b) openTr(+b.dataset.tr); });
+  $('g2').addEventListener('click', e => { const b = e.target.closest('[data-tr]'); if (b) openTr(+b.dataset.tr); });
+  $('hReload').addEventListener('click', () => loadHome());
 
-  /* ---------- Eine Traverse ---------- */
+  function goHome() {
+    stopCam(); view.tr = null; view.list = null;
+    $('vTr').hidden = true; $('vHome').hidden = false; $('hTitle').textContent = 'Traversen';
+    renderHome(); renderPend(); loadHome(true); scrollTo(0, 0);
+    if (location.hash) history.replaceState(null, '', location.pathname);
+  }
+
+  /* ---------- Eine Traverse (wie im Programm: Inhalt + Scannen) ---------- */
   const fmt = d => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' ' + x.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
-  async function openTr(tr, quiet) {
-    view.tr = tr; $('ovSec').hidden = true; $('dtSec').hidden = false;
-    $('dtTitle').textContent = 'Traverse ' + tr;
-    if (!quiet) { $('dtSub').textContent = ''; $('dtBody').innerHTML = '<div class="msg">Lade vom PC …</div>'; scrollTo(0, 0); }
+  function openTr(tr) {
+    view.tr = tr; view.list = null;
+    const o = ov && ov.data && ov.data.find(x => x.tr === tr);
+    view.st = o && o.st ? +o.st : null;
+    $('vHome').hidden = true; $('vTr').hidden = false; $('hTitle').textContent = 'Traverse ' + tr;
+    $('dTitle').textContent = 'Traverse ' + tr; showLast(null);
+    $('dSub').textContent = ''; $('dList').innerHTML = '<div class="msg">Lade vom PC …</div>'; $('dClear').hidden = true;
+    history.pushState({ tr }, '', '#t' + tr);   // Zurück-Taste des Handys führt zur Übersicht
+    scrollTo(0, 0);
+    loadTr(tr);
+  }
+  async function loadTr(tr, quiet) {
     try {
       const r = await call('list', { tr });
       if (view.tr !== tr) return;
       view.list = r.data;
-      const st = r.data.length ? r.data[0].st : null;
-      $('dtSub').textContent = r.data.length ? `${r.data.length} ${r.data.length > 1 ? 'Aufträge' : 'Auftrag'}${st ? ' · Station ' + st : ''}` : 'Keine Aufträge';
-      $('dtClear').hidden = !r.data.length;
-      $('dtBody').innerHTML = r.data.length ? r.data.map(x => `
-        <div class="card" data-id="${esc(x.id)}">
-          <div class="code">${esc(x.code)}</div>
-          <div class="info">${x.st ? 'Station ' + esc(x.st) + ' · ' : ''}${esc(fmt(x.d))}${x.ph ? ' · ' + x.ph + ' Foto' + (x.ph > 1 ? 's' : '') : ''}</div>
-          ${x.note && x.note.trim() ? `<div class="nt">${esc(x.note)}</div>` : ''}
-          <div class="acts"><button type="button" class="ghost" data-act="note">Notiz</button><button type="button" class="ghost red" data-act="del">Löschen …</button></div>
-        </div>`).join('') : '<div class="msg">Diese Traverse ist leer.</div>';
+      view.st = r.data.length && r.data[0].st ? +r.data[0].st : null;
+      renderList();
     } catch (e) {
-      if (!quiet) $('dtBody').innerHTML = `<div class="msg err">${esc(errText(e))}</div>`; else toast(errText(e), true);
+      if (view.tr !== tr) return;
+      if (!quiet) { view.list = null; $('dList').innerHTML = `<div class="msg err">${esc(errText(e))}<br><small>Scannen geht trotzdem – wird eingetragen, sobald der PC online ist.</small></div>`; $('dSub').textContent = ''; }
+      else toast(errText(e), true);
     }
   }
-  $('dtBack').addEventListener('click', loadOverview);
-  $('dtReload').addEventListener('click', () => view.tr && openTr(view.tr));
-  $('dtScan').addEventListener('click', () => {
+  function renderList() {
     const tr = view.tr; if (!tr) return;
-    sel.tr = tr;
-    const st = view.list.length ? +view.list[0].st : null;
-    sel.st = st && allowed(st, tr) ? st : (sel.st && allowed(sel.st, tr) ? sel.st : null);
-    ls.set(LS_SEL, sel); renderSel(); setTab('scan');
-    if (!sel.st) showLast('wait', 'Station wählen, dann scannen.');
-  });
-  $('dtBody').addEventListener('click', e => {
+    const pend = log.filter(x => x.tr === tr && x.s === 'wait');
+    if (view.list) {
+      const n = view.list.length;
+      $('dSub').textContent = n ? `${n} ${n > 1 ? 'Aufträge' : 'Auftrag'}${view.st ? ' · Hub & Senkstation ' + view.st : ''}` : 'Leer';
+      $('dClear').hidden = !n;
+    }
+    const pendHtml = pend.map(it => `<div class="card pend"><div class="code">${esc(it.code)}</div><div class="info">Station ${it.st} · ${it.sent ? 'gesendet, wartet auf PC' : 'wird gesendet …'}</div></div>`).join('');
+    if (!view.list) { if (pendHtml) $('dList').innerHTML = pendHtml; return; }
+    $('dList').innerHTML = pendHtml + (view.list.length ? view.list.map(x => `
+      <div class="card" data-id="${esc(x.id)}">
+        <div class="code">${esc(x.code)}</div>
+        <div class="info">${x.st ? 'Station ' + esc(x.st) + ' · ' : ''}${esc(fmt(x.d))}${x.ph ? ' · ' + x.ph + ' Foto' + (x.ph > 1 ? 's' : '') : ''}</div>
+        ${x.note && x.note.trim() ? `<div class="nt">${esc(x.note)}</div>` : ''}
+        <div class="acts"><button type="button" class="ghost" data-act="note">Notiz</button><button type="button" class="ghost red" data-act="del">Löschen …</button></div>
+      </div>`).join('') : (pendHtml ? '' : '<div class="msg">Keine Aufträge – zum Aufhängen „Scannen“ tippen.</div>'));
+  }
+  $('dBack').addEventListener('click', () => history.back());
+  window.addEventListener('popstate', () => { if (!$('sheet').hidden) { closeSheet(); if (view.tr) history.pushState({ tr: view.tr }, '', '#t' + view.tr); return; } if (view.tr) goHome(); });
+  $('dReload').addEventListener('click', () => view.tr && loadTr(view.tr));
+  $('dList').addEventListener('click', e => {
     const b = e.target.closest('button[data-act]'); if (!b) return;
-    const id = b.closest('.card').dataset.id;
-    const it = view.list.find(x => String(x.id) === id); if (!it) return;
+    const it = (view.list || []).find(x => String(x.id) === b.closest('.card').dataset.id); if (!it) return;
     if (b.dataset.act === 'note') noteSheet(it); else delSheet(it);
   });
-  $('dtClear').addEventListener('click', () => clearSheet(view.tr));
+  $('dClear').addEventListener('click', () => clearSheet(view.tr));
+
+  /* Scannen: leere Traverse -> zuerst Station wählen (wie im Programm), sonst gleich scannen */
+  let scanSt = null;
+  $('scanBtn').addEventListener('click', () => {
+    const tr = view.tr; if (!tr) return;
+    const known = view.list && view.list.length && view.st && allowed(view.st, tr);
+    if (known) { scanSt = view.st; startCam(); }
+    else stationSheet(tr, view.list && view.list.length === 0 ? 'Traverse ist leer – an welcher Hub & Senkstation wird aufgehängt?' : 'An welcher Hub & Senkstation?', st => { scanSt = st; startCam(); });
+  });
 
   /* ---------- Dialoge (von unten) ---------- */
-  // jedes Fenster bekommt ein frisches Element -> keine alten Klick-Handler eines vorherigen Fensters
-  function sheet(html) { const old = $('sheetBox'), nb = old.cloneNode(false); old.replaceWith(nb); nb.innerHTML = html; $('sheet').hidden = false; }
+  function sheet(html) { const old = $('sheetBox'), nb = old.cloneNode(false); old.replaceWith(nb); nb.innerHTML = html; $('sheet').hidden = false; return nb; }
   function closeSheet() { $('sheet').hidden = true; $('sheetBox').innerHTML = ''; }
   $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
-  const stationsFor = tr => tr <= 16 ? [5, 6, 7, 8] : [1, 2, 3, 4];
+  function stationSheet(tr, text, done) {
+    const box = sheet(`<h3>Hub &amp; Senkstation</h3><p>${esc(text)}</p><div class="grid g4">${stationsFor(tr).map(s => `<button type="button" data-st="${s}">${s}</button>`).join('')}</div>
+      <button type="button" class="big plain" id="shCancel">Abbrechen</button>`);
+    box.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      if (b.id === 'shCancel') return closeSheet();
+      if (b.dataset.st) { closeSheet(); done(+b.dataset.st); }
+    });
+  }
+  function handSheet() {
+    const tr = view.tr, st = scanSt;
+    const box = sheet(`<h3>Auftrag eingeben</h3><p>Traverse ${tr} · Station ${st}</p><form id="hf" autocomplete="off"><input id="hIn" placeholder="Auftrag" autocapitalize="characters" enterkeyhint="send"><button type="submit" class="big blue">Eintragen</button></form>
+      <button type="button" class="big plain" id="shCancel">Abbrechen</button>`);
+    setTimeout(() => { const i = $('hIn'); if (i) i.focus(); }, 60);
+    box.querySelector('#hf').addEventListener('submit', e => { e.preventDefault(); const v = $('hIn').value.trim(); if (!v) return; closeSheet(); stopCam(); sendScan(v, tr, st); });
+    $('shCancel').addEventListener('click', closeSheet);
+  }
   async function run(op, a, okText, btn) {
     const box = $('sheetBox');
     box.querySelectorAll('button').forEach(x => x.disabled = true);
     if (btn) btn.textContent = 'Wird ausgeführt …';
-    try {
-      await call(op, a, 25000);
-      closeSheet(); toast('✓ ' + okText); buzz(60);
-    } catch (e) {
-      closeSheet(); toast(errText(e), true); buzz([120, 80, 120]);
-    }
-    if (view.tr) openTr(view.tr, true);
+    try { await call(op, a, 25000); closeSheet(); toast('✓ ' + okText); buzz(60); }
+    catch (e) { closeSheet(); toast(errText(e), true); buzz([120, 80, 120]); }
+    if (view.tr) loadTr(view.tr, true);
   }
-  function stationButtons(tr) {
-    return `<div class="lbl">Abgehängt an Station</div><div class="grid g4">${stationsFor(tr).map(s => `<button type="button" data-st="${s}">${s}</button>`).join('')}</div>
-      <button type="button" class="big" style="background:#eef2f8;color:var(--ink)" data-st="unbekannt">Nicht bekannt</button>`;
+  function abButtons(tr) {
+    return `<div class="lbl">Abgehängt an Hub &amp; Senkstation</div><div class="grid g4">${stationsFor(tr).map(s => `<button type="button" data-st="${s}">${s}</button>`).join('')}</div>
+      <button type="button" class="big soft" data-st="unbekannt">Nicht bekannt</button>`;
   }
   function delSheet(it) {
     const tr = view.tr;
-    sheet(`<h3>${esc(it.code)} löschen</h3><p>Traverse ${tr}${it.st ? ' · Station ' + esc(it.st) : ''}</p>
-      ${stationButtons(tr)}
-      <div class="lbl">Oder</div>
-      <button type="button" class="big" style="background:#fff;color:var(--red);border:1.5px solid #f3b4bc" id="shPurge">Fehleingabe – endgültig löschen</button>
-      <button type="button" class="big" style="background:#fff;color:var(--mut)" id="shCancel">Abbrechen</button>`);
-    $('sheetBox').addEventListener('click', ev => {
+    const box = sheet(`<h3>${esc(it.code)} löschen</h3><p>Traverse ${tr}${it.st ? ' · Station ' + esc(it.st) : ''}</p>${abButtons(tr)}
+      <div class="lbl">Oder</div><button type="button" class="big outline" id="shPurge">Fehleingabe – endgültig löschen</button>
+      <button type="button" class="big plain" id="shCancel">Abbrechen</button>`);
+    box.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b || b.disabled) return;
       if (b.id === 'shCancel') return closeSheet();
       if (b.dataset.st) return run('del', { tr, id: it.id, st: b.dataset.st === 'unbekannt' ? 'unbekannt' : +b.dataset.st, code: it.code }, `${it.code} gelöscht (abgehängt${b.dataset.st === 'unbekannt' ? '' : ' an Station ' + b.dataset.st})`, b);
@@ -524,13 +426,11 @@ h2 b{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
     });
   }
   function clearSheet(tr) {
-    const n = view.list.length;
-    sheet(`<h3>Traverse ${tr} leeren</h3><p>Alle ${n} Auftr${n > 1 ? 'äge' : 'ag'} dieser Traverse werden gelöscht.</p>
-      ${stationButtons(tr)}
-      <div class="lbl">Oder</div>
-      <button type="button" class="big" style="background:#fff;color:var(--red);border:1.5px solid #f3b4bc" id="shPurge">Fehleingabe – ganze Traverse endgültig löschen</button>
-      <button type="button" class="big" style="background:#fff;color:var(--mut)" id="shCancel">Abbrechen</button>`);
-    $('sheetBox').addEventListener('click', ev => {
+    const n = (view.list || []).length;
+    const box = sheet(`<h3>Traverse ${tr} leeren</h3><p>Alle ${n} ${n > 1 ? 'Aufträge' : 'Auftrag'} dieser Traverse werden gelöscht.</p>${abButtons(tr)}
+      <div class="lbl">Oder</div><button type="button" class="big outline" id="shPurge">Fehleingabe – ganze Traverse endgültig löschen</button>
+      <button type="button" class="big plain" id="shCancel">Abbrechen</button>`);
+    box.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b || b.disabled) return;
       if (b.id === 'shCancel') return closeSheet();
       if (b.dataset.st) return run('clear', { tr, st: b.dataset.st === 'unbekannt' ? 'unbekannt' : +b.dataset.st }, `Traverse ${tr} geleert`, b);
@@ -539,29 +439,98 @@ h2 b{color:var(--ink);font-size:15px;letter-spacing:0;text-transform:none}
   }
   function confirmPurge(text, go) {
     sheet(`<h3>Endgültig löschen?</h3><div class="warn">${esc(text)}</div>
-      <button type="button" class="big red" id="cfYes">Ja, endgültig löschen</button>
-      <button type="button" class="big" style="background:#fff;color:var(--mut)" id="cfNo">Abbrechen</button>`);
-    $('cfYes').addEventListener('click', go);
-    $('cfNo').addEventListener('click', closeSheet);
+      <button type="button" class="big red" id="cfYes">Ja, endgültig löschen</button><button type="button" class="big plain" id="cfNo">Abbrechen</button>`);
+    $('cfYes').addEventListener('click', go); $('cfNo').addEventListener('click', closeSheet);
   }
   function noteSheet(it) {
     const tr = view.tr;
     sheet(`<h3>Notiz – ${esc(it.code)}</h3><p>Traverse ${tr}</p><textarea id="shNote" maxlength="5000" placeholder="Notiz schreiben …"></textarea>
-      <button type="button" class="big blue" id="shSave">Speichern</button>
-      <button type="button" class="big" style="background:#fff;color:var(--mut)" id="shCancel">Abbrechen</button>`);
-    const ta = $('shNote'); ta.value = it.note || ''; setTimeout(() => ta.focus(), 50);
+      <button type="button" class="big blue" id="shSave">Speichern</button><button type="button" class="big plain" id="shCancel">Abbrechen</button>`);
+    const ta = $('shNote'); ta.value = it.note || ''; setTimeout(() => { if (ta.isConnected) ta.focus(); }, 50);
     $('shSave').addEventListener('click', e => run('setNote', { tr, id: it.id, text: ta.value, code: it.code }, ta.value.trim() ? 'Notiz gespeichert' : 'Notiz gelöscht', e.currentTarget));
     $('shCancel').addEventListener('click', closeSheet);
   }
+
+  /* ---------- Kamera + Code-Erkennung ---------- */
+  const vid = $('vid');
+  let stream = null, detector = null, raf = 0, wake = null, canvas = null, ctx = null, busyDet = false, torch = false, lastTick = 0;
+  async function getDetector() {
+    if ('BarcodeDetector' in window) {
+      try {
+        const sup = await BarcodeDetector.getSupportedFormats();
+        const f = ['qr_code', 'data_matrix', 'code_128', 'code_39', 'ean_13'].filter(x => sup.includes(x));
+        if (f.includes('qr_code')) { const d = new BarcodeDetector({ formats: f }); return async src => { const r = await d.detect(src); return r[0] && r[0].rawValue; }; }
+      } catch (e) {}
+    }
+    if (!window.jsQR) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    canvas = document.createElement('canvas'); ctx = canvas.getContext('2d', { willReadFrequently: true });
+    return async src => {
+      const w = src.videoWidth, h = src.videoHeight; if (!w || !h) return null;
+      const sc = Math.min(1, 720 / Math.max(w, h)); canvas.width = Math.round(w * sc); canvas.height = Math.round(h * sc);
+      ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
+      const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const r = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
+      return r && r.data;
+    };
+  }
+  async function startCam() {
+    if (stream) return;
+    $('camHint').textContent = `Traverse ${view.tr} · Station ${scanSt} – Auftrag scannen`;
+    showLast(null);
+    $('cam').classList.add('show'); $('scanBtn').hidden = true;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { showLast('no', 'Kamera nicht verfügbar – „Von Hand“ eingeben.'); return; }
+    try {
+      detector = detector || await getDetector();
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    } catch (e) {
+      stream = null;
+      showLast('no', e && e.name === 'NotAllowedError' ? 'Kamera-Zugriff verweigert (Chrome: Schloss-Symbol → Berechtigungen → Kamera). „Von Hand“ geht trotzdem.' : 'Kamera konnte nicht gestartet werden – „Von Hand“ eingeben.');
+      return;
+    }
+    vid.srcObject = stream; await vid.play().catch(() => {});
+    const trk = stream.getVideoTracks()[0], caps = trk.getCapabilities ? trk.getCapabilities() : {};
+    $('torchBtn').classList.toggle('hidden', !caps.torch);
+    try { wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+    $('cam').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    loop();
+  }
+  function stopCam() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    vid.srcObject = null; $('cam').classList.remove('show'); $('scanBtn').hidden = false; torch = false; $('torchBtn').textContent = 'Licht';
+    try { wake && wake.release(); } catch (e) {} wake = null;
+  }
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    if (!stream || busyDet || (t && t - lastTick < 140) || vid.readyState < 2) return;
+    lastTick = t || 0; busyDet = true;
+    detector(vid).then(code => {
+      busyDet = false;
+      if (!code || !stream) return;
+      hit(); stopCam();                       // wie im Programm: ein Auftrag je Scan
+      sendScan(code, view.tr, scanSt);
+    }).catch(() => { busyDet = false; });
+  }
+  function hit() { const f = $('flash'); f.classList.add('go'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('go'))); buzz(40); beep(); }
+  let actx = null;
+  function beep() { try { actx = actx || new AudioContext(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 1350; g.gain.value = .08; o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + .09); } catch (e) {} }
+  $('torchBtn').addEventListener('click', async () => { if (!stream) return; torch = !torch; try { await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch }] }); $('torchBtn').textContent = torch ? 'Licht aus' : 'Licht'; } catch (e) { torch = false; } });
+  $('stopBtn').addEventListener('click', stopCam);
+  $('handBtn').addEventListener('click', handSheet);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopCam(); else if (cfg) { if (conn !== 'on') listen(); if (view.tr) loadTr(view.tr, true); else loadHome(true); } });
+  $('unpairBtn').addEventListener('click', () => {
+    const b = $('unpairBtn');
+    if (b.dataset.sure) { try { localStorage.removeItem(LS); } catch (e) {} location.reload(); return; }
+    b.dataset.sure = '1'; b.textContent = 'Wirklich entfernen? Nochmal tippen'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Kopplung entfernen'; }, 4000);
+  });
 
   /* ---------- Start ---------- */
   if (!cfg || !window.crypto || !crypto.subtle) {
     $('pair').hidden = false; setPill('err', 'Nicht gekoppelt');
     if (cfg && !(window.crypto && crypto.subtle)) $('pair').querySelector('p').textContent = 'Diese Seite muss über https:// geöffnet werden.';
   } else {
-    $('app').hidden = false; $('tabs').hidden = false; renderSel(); renderList(); listen();
-    const fixHh = () => document.documentElement.style.setProperty('--hh', $('hdr').offsetHeight + 'px'); fixHh(); addEventListener('resize', fixHh);
-    if (m) showLast('ok', 'Mit dem PC gekoppelt. Traverse und Station wählen, dann scannen.');
+    $('app').hidden = false; renderHome(); renderPend(); listen(); loadHome();
+    if (pm) toast('Mit dem PC gekoppelt');
   }
 }
 </script>
